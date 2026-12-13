@@ -1,2 +1,3 @@
 c/logs/
 *.mp4
+!video-2min.mp4
