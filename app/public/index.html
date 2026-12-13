@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101522">
+    <title>StreamSala | Transmissão ao vivo</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="StreamSala, página inicial">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>StreamSala</span>
+        </a>
+        <span class="project-tag">Protótipo acadêmico</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">Áudio e vídeo em tempo real</p>
+        <h1>Uma sala simples para<br><span>transmitir ao vivo.</span></h1>
+        <p class="intro-copy">Compartilhe sua tela e envie o código da sala para quem vai assistir.</p>
+      </section>
+
+      <section class="workspace" aria-label="Sala de transmissão">
+        <div class="video-column">
+          <div class="video-frame" id="videoFrame">
+            <video id="remoteVideo" autoplay playsinline></video>
+            <video id="localVideo" autoplay muted playsinline></video>
+            <div class="video-placeholder" id="videoPlaceholder">
+              <span class="placeholder-icon" aria-hidden="true">▶</span>
+              <strong>A transmissão aparecerá aqui</strong>
+              <span>Crie uma sala ou entre em uma existente.</span>
+            </div>
+            <div class="video-overlay">
+              <span class="live-indicator" id="liveIndicator"><i></i><span id="liveLabel">Aguardando</span></span>
+              <span class="viewer-count" id="viewerCount">0 espectadores</span>
+            </div>
+          </div>
+
+          <div class="stats-row" aria-live="polite">
+            <div><span class="stat-label">Estado</span><strong id="connectionState">Desconectado</strong></div>
+            <div><span class="stat-label">Vídeo</span><strong id="videoStats">—</strong></div>
+            <div><span class="stat-label">RTT do par</span><strong id="latencyStats">—</strong></div>
+          </div>
+        </div>
+
+        <aside class="control-card">
+          <div class="card-heading">
+            <span class="step-number">01</span>
+            <div><h2>Configure a sala</h2><p>Escolha seu papel e informe o código.</p></div>
+          </div>
+
+          <label class="field-label" for="roleSelect">Quero</label>
+          <select id="roleSelect" class="input">
+            <option value="host">Compartilhar minha tela</option>
+            <option value="viewer">Assistir a uma transmissão</option>
+          </select>
+
+          <label class="field-label" for="roomInput">Código da sala</label>
+          <div class="room-input-wrap">
+            <input id="roomInput" class="input" type="text" maxlength="32" autocomplete="off" value="sala-demo" aria-describedby="roomHint">
+            <button id="copyButton" class="copy-button" type="button" title="Copiar código" aria-label="Copiar código da sala">Copiar</button>
+          </div>
+          <p id="roomHint" class="hint">Use letras, números, hífen ou sublinhado.</p>
+
+          <button id="connectButton" class="primary-button" type="button">Compartilhar tela</button>
+          <button id="leaveButton" class="secondary-button" type="button" hidden>Sair da sala</button>
+          <p id="feedback" class="feedback" role="status" aria-live="polite">Pronto para começar.</p>
+
+          <div class="divider"></div>
+          <div class="privacy-note"><span aria-hidden="true">●</span><p>O vídeo é enviado diretamente entre os navegadores. O servidor coordena a conexão, mas não grava a transmissão.</p></div>
+        </aside>
+      </section>
+
+      <footer class="footer"><span>StreamSala · demonstração de WebRTC</span><span>Para uso em rede local ou ambiente de demonstração</span></footer>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

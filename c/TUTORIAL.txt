@@ -1,0 +1,42 @@
+STREAMSALA - COMO RODAR (Windows 10 ou 11, 64 bits)
+
+1. PREPARAR (só na primeira vez)
+   a) Extraia o streamsala.zip: botão direito > Extrair tudo.
+   b) Abra o menu Iniciar, digite PowerShell, abra e rode:
+
+      winget install gstreamerproject.gstreamer
+
+      É um download grande. Aceite o pedido de administrador e espere "Instalado com êxito".
+
+2. ABRIR
+   Dê dois cliques em abrir.bat, dentro da pasta extraída.
+   Se o Windows mostrar "O Windows protegeu o computador", clique em
+   "Mais informações" > "Executar assim mesmo" (faça isso só porque recebeu o arquivo
+   de alguém em quem confia).
+
+3. TESTAR SOZINHO
+   a) Na primeira janela, deixe o servidor 127.0.0.1 e clique em "Transmitir tela".
+   b) Abra o abrir.bat de novo e, na segunda janela, clique em "Assistir".
+   Use fones, para o microfone não captar o som do próprio computador.
+
+4. ASSISTIR À TRANSMISSÃO DE UM AMIGO (mesma rede Wi-Fi ou cabo)
+   Quem transmite:
+   a) No PowerShell, rode ipconfig e anote o "Endereço IPv4" (exemplo: 192.168.0.10).
+   b) Abra o abrir.bat, deixe o servidor 127.0.0.1 e clique em "Transmitir tela".
+   c) Se o Firewall do Windows perguntar, permita em redes privadas.
+   Quem assiste:
+   a) Abra o abrir.bat.
+   b) Em "Servidor (IP)", digite o IPv4 de quem transmite.
+   c) Use o mesmo código de sala (sala-demo) e clique em "Assistir".
+   d) Se o Firewall do Windows perguntar, permita em redes privadas.
+
+ATENÇÃO
+- A transmissão mostra a tela inteira. Feche conversas e senhas antes.
+- Não há senha nem criptografia: use só em rede de confiança.
+- Funciona apenas na mesma rede local, não pela internet.
+
+PROBLEMAS
+- Nada acontece ao abrir: o GStreamer não foi instalado. Refaça o passo 1.
+- "Não foi possível conectar": confira o IP, se quem transmite já clicou em
+  "Transmitir tela" e se o firewall dele permite o streamsala.
+- Conecta mas não aparece vídeo: o firewall de quem assiste está bloqueando o streamsala.

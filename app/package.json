@@ -1,0 +1,10 @@
+{
+  "name": "streamsala",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Protótipo de transmissão ao vivo ponto a ponto para atividade acadêmica",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
